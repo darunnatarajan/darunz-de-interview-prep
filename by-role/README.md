@@ -6,74 +6,273 @@ The questions each kind of data role tends to face.
 
 | | Questions |
 |---|---|
-| [Data Engineer](#data-engineer) | 6 |
-| [Analytics Engineer](#analytics-engineer) | 3 |
-| [Big Data / Spark Engineer](#big-data--spark-engineer) | 2 |
-| [Azure Data Engineer](#azure-data-engineer) | 4 |
-| [AWS Data Engineer](#aws-data-engineer) | 3 |
-| [GCP Data Engineer](#gcp-data-engineer) | 0 |
-| [Databricks / Lakehouse Platform Engineer](#databricks--lakehouse-platform-engineer) | 4 |
+| [Data Engineer](#data-engineer) | 68 |
+| [Analytics Engineer](#analytics-engineer) | 30 |
+| [Big Data / Spark Engineer](#big-data--spark-engineer) | 24 |
+| [Azure Data Engineer](#azure-data-engineer) | 35 |
+| [AWS Data Engineer](#aws-data-engineer) | 25 |
+| [GCP Data Engineer](#gcp-data-engineer) | 1 |
+| [Databricks / Lakehouse Platform Engineer](#databricks--lakehouse-platform-engineer) | 37 |
 | [Snowflake Developer](#snowflake-developer) | 0 |
-| [Streaming Engineer](#streaming-engineer) | 0 |
-| [ETL / BI Developer](#etl--bi-developer) | 2 |
-| [DataOps Engineer](#dataops-engineer) | 0 |
-| [AI / GenAI Data Engineer](#ai--genai-data-engineer) | 0 |
+| [Streaming Engineer](#streaming-engineer) | 5 |
+| [ETL / BI Developer](#etl--bi-developer) | 29 |
+| [DataOps Engineer](#dataops-engineer) | 8 |
+| [AI / GenAI Data Engineer](#ai--genai-data-engineer) | 2 |
 
 ## Data Engineer
 
 | Question | Topic | Difficulty | Reported at |
 |---|---|---|---|
+| [ADLS Gen2 vs Azure Blob Storage and the hierarchical namespace](../questions/azure/az-0001-adls-gen2-vs-blob-storage.md) | azure/storage | easy | - |
+| [Airflow basics: DAG, task, operator, sensor and scheduler](../questions/orchestration/orc-0001-airflow-dag-task-operator-sensor-scheduler.md) | orchestration/airflow-basics | easy | - |
+| [Count word frequency and find duplicates with dict and Counter](../questions/python/py-0003-word-frequency-and-duplicates-counter.md) | python/collections | easy | - |
+| [Data warehouse vs data lake vs lakehouse](../questions/warehousing-lakehouse/wl-0001-warehouse-vs-lake-vs-lakehouse.md) | warehousing-lakehouse/architecture | easy | - |
+| [Delta time travel and VACUUM](../questions/databricks/db-0004-delta-time-travel-and-vacuum.md) | databricks/delta-lake | easy | - |
 | [Difference between repartition and coalesce in Spark](../questions/spark-pyspark/sp-0001-repartition-vs-coalesce.md) | spark-pyspark/partitioning | easy | - |
+| [ETL vs ELT and when to choose each](../questions/etl-elt-pipelines/etl-0001-etl-vs-elt.md) | etl-elt-pipelines/etl-vs-elt | easy | - |
 | [Find the second highest salary in each department](../questions/sql/sql-0001-second-highest-salary-per-department.md) | sql/window-functions | easy | - |
+| [List vs tuple vs set vs dict, and when to use each](../questions/python/py-0001-list-tuple-set-dict.md) | python/data-structures | easy | - |
+| [Narrow vs wide transformations and what a shuffle is](../questions/spark-pyspark/sp-0004-narrow-vs-wide-transformations-shuffle.md) | spark-pyspark/core-concepts | easy | - |
+| [RANK vs DENSE_RANK vs ROW_NUMBER](../questions/sql/sql-0004-rank-dense-rank-row-number.md) | sql/window-functions | easy | - |
+| [SQL join types and how many rows a join returns](../questions/sql/sql-0007-join-types-and-row-counts.md) | sql/joins | easy | - |
+| [Spark architecture - driver, executors, cluster manager, jobs, stages and tasks](../questions/spark-pyspark/sp-0002-spark-architecture.md) | spark-pyspark/architecture | easy | - |
+| [Star schema vs snowflake schema](../questions/data-modeling/dm-0002-star-schema-vs-snowflake-schema.md) | data-modeling/dimensional-modeling | easy | - |
+| [Surrogate keys vs natural keys](../questions/data-modeling/dm-0005-surrogate-keys-vs-natural-keys.md) | data-modeling/keys | easy | - |
+| [Transformations vs actions and lazy evaluation in Spark](../questions/spark-pyspark/sp-0003-transformations-vs-actions-lazy-evaluation.md) | spark-pyspark/core-concepts | easy | - |
+| [UNION vs UNION ALL, and COUNT(*) vs COUNT(col) vs COUNT(DISTINCT col)](../questions/sql/sql-0014-union-vs-union-all-and-count-variants.md) | sql/set-operations | easy | - |
+| [WHERE vs HAVING and the logical order of a SQL query](../questions/sql/sql-0008-where-vs-having-and-execution-order.md) | sql/aggregation | easy | - |
 | [A Spark job is stuck on its last few tasks](../questions/scenarios/sc-0001-spark-job-stuck-on-last-tasks-data-skew.md) | scenarios/spark-performance | medium | - |
+| [Adaptive Query Execution: what it changes at runtime](../questions/spark-pyspark/sp-0007-adaptive-query-execution.md) | spark-pyspark/performance-tuning | medium | - |
 | [Auto Loader vs COPY INTO on Databricks](../questions/databricks/db-0001-auto-loader-vs-copy-into.md) | databricks/ingestion | medium | - |
+| [Azure Data Factory pipelines: activities, linked services, datasets, integration runtimes and triggers](../questions/orchestration/orc-0003-adf-pipelines-activities-linked-services-triggers.md) | orchestration/azure-data-factory | medium | - |
+| [Customers who bought in January but not in February](../questions/sql/sql-0010-bought-in-january-not-february.md) | sql/anti-join | medium | - |
+| [Dedupe keeping the latest record per key with a window](../questions/spark-pyspark/sp-0010-dedupe-latest-record-per-key-window.md) | spark-pyspark/window-functions | medium | - |
+| [Deduplication: exactly-once vs at-least-once plus dedupe](../questions/etl-elt-pipelines/etl-0007-deduplication-exactly-once-vs-at-least-once.md) | etl-elt-pipelines/deduplication | medium | - |
+| [Delete duplicate rows and keep only one copy](../questions/sql/sql-0003-delete-duplicate-rows.md) | sql/deduplication | medium | - |
+| [Delta Lake: what does the transaction log give you?](../questions/warehousing-lakehouse/wl-0004-delta-lake-transaction-log.md) | warehousing-lakehouse/delta-lake | medium | - |
+| [Delta OPTIMIZE, Z-ORDER and liquid clustering](../questions/databricks/db-0003-optimize-zorder-liquid-clustering.md) | databricks/delta-performance | medium | - |
+| [Dependencies, retries, SLAs and failure alerts in an orchestrator](../questions/orchestration/orc-0002-dependencies-retries-slas-alerts.md) | orchestration/reliability | medium | - |
 | [Explain SCD Type 1, 2 and 3, and load a Type 2 dimension with MERGE](../questions/data-modeling/dm-0001-scd-types-and-scd2-merge.md) | data-modeling/slowly-changing-dimensions | medium | - |
+| [Fact table types and additive, semi-additive and non-additive measures](../questions/data-modeling/dm-0003-fact-table-types-and-measure-additivity.md) | data-modeling/fact-tables | medium | - |
+| [Flatten a nested JSON into flat columns](../questions/python/py-0004-flatten-nested-json.md) | python/json | medium | - |
+| [Full load vs incremental load, and the watermark approach](../questions/etl-elt-pipelines/etl-0002-full-vs-incremental-load-watermark.md) | etl-elt-pipelines/incremental-load | medium | - |
+| [Handling corrupt or bad records when reading files in Spark](../questions/spark-pyspark/sp-0011-handling-corrupt-records.md) | spark-pyspark/reading-data | medium | - |
+| [Idempotent pipelines and safe reruns](../questions/etl-elt-pipelines/etl-0004-idempotent-pipelines-safe-reruns.md) | etl-elt-pipelines/idempotency | medium | - |
+| [Incremental load in Azure Data Factory with a watermark and Lookup](../questions/azure/az-0003-adf-incremental-load-watermark.md) | azure/data-factory | medium | - |
+| [Job clusters vs all-purpose clusters vs serverless, and how to cut cost](../questions/databricks/db-0005-job-vs-all-purpose-vs-serverless-compute.md) | databricks/compute | medium | - |
+| [Lakeflow declarative pipelines (formerly DLT) with streaming tables, materialized views and expectations](../questions/databricks/db-0006-lakeflow-declarative-pipelines-expectations.md) | databricks/lakeflow-pipelines | medium | - |
 | [Longest streak of consecutive login days per user](../questions/sql/sql-0002-longest-consecutive-login-streak.md) | sql/gaps-and-islands | medium | - |
+| [Medallion architecture: what goes in Bronze, Silver and Gold?](../questions/warehousing-lakehouse/wl-0002-medallion-architecture-bronze-silver-gold.md) | warehousing-lakehouse/medallion-architecture | medium | - |
+| [Month-over-month revenue growth with LAG](../questions/sql/sql-0009-month-over-month-growth-with-lag.md) | sql/window-functions | medium | - |
+| [Parquet vs Avro vs ORC vs CSV and JSON](../questions/warehousing-lakehouse/wl-0003-parquet-vs-avro-vs-orc-vs-csv-json.md) | warehousing-lakehouse/file-formats | medium | - |
+| [Pivot rows into columns with conditional aggregation](../questions/sql/sql-0012-pivot-rows-to-columns.md) | sql/pivot | medium | - |
+| [Read a huge file line by line with generators and yield](../questions/python/py-0002-generators-read-huge-file.md) | python/generators | medium | - |
+| [Read a large CSV in chunks with pandas, and when to move to PySpark](../questions/python/py-0007-pandas-chunked-csv-and-when-to-use-pyspark.md) | python/pandas | medium | - |
+| [Running total and 7-day moving average of daily sales](../questions/sql/sql-0005-running-total-and-moving-average.md) | sql/window-functions | medium | - |
+| [Shallow copy vs deep copy, and the mutable default argument trap](../questions/python/py-0005-shallow-vs-deep-copy-mutable-default.md) | python/objects-and-references | medium | - |
+| [Synapse dedicated SQL pool vs serverless SQL pool vs Databricks SQL](../questions/azure/az-0004-synapse-dedicated-vs-serverless-vs-databricks-sql.md) | azure/warehousing | medium | - |
+| [The small files problem in Spark and how to fix it](../questions/spark-pyspark/sp-0013-small-files-problem.md) | spark-pyspark/file-sizing | medium | - |
+| [Top 3 products by revenue in each category](../questions/sql/sql-0006-top-3-products-per-category.md) | sql/top-n-per-group | medium | - |
+| [Unity Catalog objects, managed vs external tables, and grants](../questions/databricks/db-0002-unity-catalog-objects-and-grants.md) | databricks/unity-catalog | medium | - |
+| [What is the grain of a fact table, and why declare it first?](../questions/data-modeling/dm-0004-declaring-the-grain-of-a-fact-table.md) | data-modeling/grain | medium | - |
+| [Why Python UDFs are slow in PySpark and what to use instead](../questions/spark-pyspark/sp-0009-python-udfs-slow-alternatives.md) | spark-pyspark/udfs | medium | - |
+| [Write a timing and logging decorator for pipeline functions](../questions/python/py-0008-timing-logging-decorator.md) | python/decorators | medium | - |
+| [cache() vs persist() and storage levels in Spark](../questions/spark-pyspark/sp-0006-cache-vs-persist-storage-levels.md) | spark-pyspark/caching | medium | - |
+| [partitionBy on write vs bucketing, and partition pruning](../questions/spark-pyspark/sp-0008-partitionby-vs-bucketing-partition-pruning.md) | spark-pyspark/data-layout | medium | - |
+| [Backfill a year of history without breaking the daily job](../questions/etl-elt-pipelines/etl-0006-backfill-a-year-without-breaking-daily-job.md) | etl-elt-pipelines/backfill | hard | - |
+| [Broadcast join vs sort-merge join vs shuffle hash join](../questions/spark-pyspark/sp-0005-spark-join-strategies.md) | spark-pyspark/joins | hard | - |
+| [Change data capture: log-based vs query-based vs triggers](../questions/etl-elt-pipelines/etl-0003-change-data-capture-methods.md) | etl-elt-pipelines/change-data-capture | hard | - |
+| [Delta Lake vs Apache Iceberg vs Apache Hudi](../questions/warehousing-lakehouse/wl-0005-delta-lake-vs-iceberg-vs-hudi.md) | warehousing-lakehouse/table-formats | hard | - |
+| [Design a dimensional model for a food delivery app](../questions/data-modeling/dm-0006-dimensional-model-for-food-delivery-app.md) | data-modeling/dimensional-modeling | hard | - |
+| [Design an Azure batch data pipeline end to end](../questions/azure/az-0005-design-azure-batch-pipeline-end-to-end.md) | azure/pipeline-design | hard | - |
+| [Employee and manager hierarchy with a recursive CTE](../questions/sql/sql-0011-recursive-cte-employee-hierarchy.md) | sql/recursive-cte | hard | - |
+| [Executor memory and OOM errors in Spark - causes and fixes](../questions/spark-pyspark/sp-0012-executor-memory-and-oom-errors.md) | spark-pyspark/memory-management | hard | - |
+| [Handle API errors with retries and exponential backoff](../questions/python/py-0006-retry-with-exponential-backoff.md) | python/error-handling | hard | - |
+| [How do you tune a slow SQL query?](../questions/sql/sql-0013-tune-a-slow-sql-query.md) | sql/performance-tuning | hard | - |
+| [Late-arriving data and how to handle it](../questions/etl-elt-pipelines/etl-0005-late-arriving-data.md) | etl-elt-pipelines/late-arriving-data | hard | - |
+| [Securely connect Databricks to ADLS Gen2](../questions/azure/az-0002-secure-databricks-to-adls.md) | azure/security | hard | - |
 
 ## Analytics Engineer
 
 | Question | Topic | Difficulty | Reported at |
 |---|---|---|---|
+| [Count word frequency and find duplicates with dict and Counter](../questions/python/py-0003-word-frequency-and-duplicates-counter.md) | python/collections | easy | - |
+| [Data warehouse vs data lake vs lakehouse](../questions/warehousing-lakehouse/wl-0001-warehouse-vs-lake-vs-lakehouse.md) | warehousing-lakehouse/architecture | easy | - |
+| [ETL vs ELT and when to choose each](../questions/etl-elt-pipelines/etl-0001-etl-vs-elt.md) | etl-elt-pipelines/etl-vs-elt | easy | - |
 | [Find the second highest salary in each department](../questions/sql/sql-0001-second-highest-salary-per-department.md) | sql/window-functions | easy | - |
+| [List vs tuple vs set vs dict, and when to use each](../questions/python/py-0001-list-tuple-set-dict.md) | python/data-structures | easy | - |
+| [RANK vs DENSE_RANK vs ROW_NUMBER](../questions/sql/sql-0004-rank-dense-rank-row-number.md) | sql/window-functions | easy | - |
+| [SQL join types and how many rows a join returns](../questions/sql/sql-0007-join-types-and-row-counts.md) | sql/joins | easy | - |
+| [Star schema vs snowflake schema](../questions/data-modeling/dm-0002-star-schema-vs-snowflake-schema.md) | data-modeling/dimensional-modeling | easy | - |
+| [Surrogate keys vs natural keys](../questions/data-modeling/dm-0005-surrogate-keys-vs-natural-keys.md) | data-modeling/keys | easy | - |
+| [UNION vs UNION ALL, and COUNT(*) vs COUNT(col) vs COUNT(DISTINCT col)](../questions/sql/sql-0014-union-vs-union-all-and-count-variants.md) | sql/set-operations | easy | - |
+| [WHERE vs HAVING and the logical order of a SQL query](../questions/sql/sql-0008-where-vs-having-and-execution-order.md) | sql/aggregation | easy | - |
+| [Customers who bought in January but not in February](../questions/sql/sql-0010-bought-in-january-not-february.md) | sql/anti-join | medium | - |
+| [Delete duplicate rows and keep only one copy](../questions/sql/sql-0003-delete-duplicate-rows.md) | sql/deduplication | medium | - |
 | [Explain SCD Type 1, 2 and 3, and load a Type 2 dimension with MERGE](../questions/data-modeling/dm-0001-scd-types-and-scd2-merge.md) | data-modeling/slowly-changing-dimensions | medium | - |
+| [Fact table types and additive, semi-additive and non-additive measures](../questions/data-modeling/dm-0003-fact-table-types-and-measure-additivity.md) | data-modeling/fact-tables | medium | - |
+| [Flatten a nested JSON into flat columns](../questions/python/py-0004-flatten-nested-json.md) | python/json | medium | - |
+| [Full load vs incremental load, and the watermark approach](../questions/etl-elt-pipelines/etl-0002-full-vs-incremental-load-watermark.md) | etl-elt-pipelines/incremental-load | medium | - |
+| [Idempotent pipelines and safe reruns](../questions/etl-elt-pipelines/etl-0004-idempotent-pipelines-safe-reruns.md) | etl-elt-pipelines/idempotency | medium | - |
 | [Longest streak of consecutive login days per user](../questions/sql/sql-0002-longest-consecutive-login-streak.md) | sql/gaps-and-islands | medium | - |
+| [Month-over-month revenue growth with LAG](../questions/sql/sql-0009-month-over-month-growth-with-lag.md) | sql/window-functions | medium | - |
+| [Pivot rows into columns with conditional aggregation](../questions/sql/sql-0012-pivot-rows-to-columns.md) | sql/pivot | medium | - |
+| [Read a large CSV in chunks with pandas, and when to move to PySpark](../questions/python/py-0007-pandas-chunked-csv-and-when-to-use-pyspark.md) | python/pandas | medium | - |
+| [Running total and 7-day moving average of daily sales](../questions/sql/sql-0005-running-total-and-moving-average.md) | sql/window-functions | medium | - |
+| [Synapse dedicated SQL pool vs serverless SQL pool vs Databricks SQL](../questions/azure/az-0004-synapse-dedicated-vs-serverless-vs-databricks-sql.md) | azure/warehousing | medium | - |
+| [Top 3 products by revenue in each category](../questions/sql/sql-0006-top-3-products-per-category.md) | sql/top-n-per-group | medium | - |
+| [What is the grain of a fact table, and why declare it first?](../questions/data-modeling/dm-0004-declaring-the-grain-of-a-fact-table.md) | data-modeling/grain | medium | - |
+| [Design a dimensional model for a food delivery app](../questions/data-modeling/dm-0006-dimensional-model-for-food-delivery-app.md) | data-modeling/dimensional-modeling | hard | - |
+| [Employee and manager hierarchy with a recursive CTE](../questions/sql/sql-0011-recursive-cte-employee-hierarchy.md) | sql/recursive-cte | hard | - |
+| [How do you tune a slow SQL query?](../questions/sql/sql-0013-tune-a-slow-sql-query.md) | sql/performance-tuning | hard | - |
+| [Late-arriving data and how to handle it](../questions/etl-elt-pipelines/etl-0005-late-arriving-data.md) | etl-elt-pipelines/late-arriving-data | hard | - |
 
 ## Big Data / Spark Engineer
 
 | Question | Topic | Difficulty | Reported at |
 |---|---|---|---|
 | [Difference between repartition and coalesce in Spark](../questions/spark-pyspark/sp-0001-repartition-vs-coalesce.md) | spark-pyspark/partitioning | easy | - |
+| [Narrow vs wide transformations and what a shuffle is](../questions/spark-pyspark/sp-0004-narrow-vs-wide-transformations-shuffle.md) | spark-pyspark/core-concepts | easy | - |
+| [Spark architecture - driver, executors, cluster manager, jobs, stages and tasks](../questions/spark-pyspark/sp-0002-spark-architecture.md) | spark-pyspark/architecture | easy | - |
+| [Transformations vs actions and lazy evaluation in Spark](../questions/spark-pyspark/sp-0003-transformations-vs-actions-lazy-evaluation.md) | spark-pyspark/core-concepts | easy | - |
 | [A Spark job is stuck on its last few tasks](../questions/scenarios/sc-0001-spark-job-stuck-on-last-tasks-data-skew.md) | scenarios/spark-performance | medium | - |
+| [Adaptive Query Execution: what it changes at runtime](../questions/spark-pyspark/sp-0007-adaptive-query-execution.md) | spark-pyspark/performance-tuning | medium | - |
+| [Dedupe keeping the latest record per key with a window](../questions/spark-pyspark/sp-0010-dedupe-latest-record-per-key-window.md) | spark-pyspark/window-functions | medium | - |
+| [Deduplication: exactly-once vs at-least-once plus dedupe](../questions/etl-elt-pipelines/etl-0007-deduplication-exactly-once-vs-at-least-once.md) | etl-elt-pipelines/deduplication | medium | - |
+| [Delta Lake: what does the transaction log give you?](../questions/warehousing-lakehouse/wl-0004-delta-lake-transaction-log.md) | warehousing-lakehouse/delta-lake | medium | - |
+| [Delta OPTIMIZE, Z-ORDER and liquid clustering](../questions/databricks/db-0003-optimize-zorder-liquid-clustering.md) | databricks/delta-performance | medium | - |
+| [Handling corrupt or bad records when reading files in Spark](../questions/spark-pyspark/sp-0011-handling-corrupt-records.md) | spark-pyspark/reading-data | medium | - |
+| [Parquet vs Avro vs ORC vs CSV and JSON](../questions/warehousing-lakehouse/wl-0003-parquet-vs-avro-vs-orc-vs-csv-json.md) | warehousing-lakehouse/file-formats | medium | - |
+| [Read a huge file line by line with generators and yield](../questions/python/py-0002-generators-read-huge-file.md) | python/generators | medium | - |
+| [Read a large CSV in chunks with pandas, and when to move to PySpark](../questions/python/py-0007-pandas-chunked-csv-and-when-to-use-pyspark.md) | python/pandas | medium | - |
+| [Shallow copy vs deep copy, and the mutable default argument trap](../questions/python/py-0005-shallow-vs-deep-copy-mutable-default.md) | python/objects-and-references | medium | - |
+| [The small files problem in Spark and how to fix it](../questions/spark-pyspark/sp-0013-small-files-problem.md) | spark-pyspark/file-sizing | medium | - |
+| [Why Python UDFs are slow in PySpark and what to use instead](../questions/spark-pyspark/sp-0009-python-udfs-slow-alternatives.md) | spark-pyspark/udfs | medium | - |
+| [cache() vs persist() and storage levels in Spark](../questions/spark-pyspark/sp-0006-cache-vs-persist-storage-levels.md) | spark-pyspark/caching | medium | - |
+| [partitionBy on write vs bucketing, and partition pruning](../questions/spark-pyspark/sp-0008-partitionby-vs-bucketing-partition-pruning.md) | spark-pyspark/data-layout | medium | - |
+| [Backfill a year of history without breaking the daily job](../questions/etl-elt-pipelines/etl-0006-backfill-a-year-without-breaking-daily-job.md) | etl-elt-pipelines/backfill | hard | - |
+| [Broadcast join vs sort-merge join vs shuffle hash join](../questions/spark-pyspark/sp-0005-spark-join-strategies.md) | spark-pyspark/joins | hard | - |
+| [Delta Lake vs Apache Iceberg vs Apache Hudi](../questions/warehousing-lakehouse/wl-0005-delta-lake-vs-iceberg-vs-hudi.md) | warehousing-lakehouse/table-formats | hard | - |
+| [Executor memory and OOM errors in Spark - causes and fixes](../questions/spark-pyspark/sp-0012-executor-memory-and-oom-errors.md) | spark-pyspark/memory-management | hard | - |
+| [How do you tune a slow SQL query?](../questions/sql/sql-0013-tune-a-slow-sql-query.md) | sql/performance-tuning | hard | - |
 
 ## Azure Data Engineer
 
 | Question | Topic | Difficulty | Reported at |
 |---|---|---|---|
+| [ADLS Gen2 vs Azure Blob Storage and the hierarchical namespace](../questions/azure/az-0001-adls-gen2-vs-blob-storage.md) | azure/storage | easy | - |
+| [Data warehouse vs data lake vs lakehouse](../questions/warehousing-lakehouse/wl-0001-warehouse-vs-lake-vs-lakehouse.md) | warehousing-lakehouse/architecture | easy | - |
+| [Delta time travel and VACUUM](../questions/databricks/db-0004-delta-time-travel-and-vacuum.md) | databricks/delta-lake | easy | - |
 | [Difference between repartition and coalesce in Spark](../questions/spark-pyspark/sp-0001-repartition-vs-coalesce.md) | spark-pyspark/partitioning | easy | - |
+| [ETL vs ELT and when to choose each](../questions/etl-elt-pipelines/etl-0001-etl-vs-elt.md) | etl-elt-pipelines/etl-vs-elt | easy | - |
+| [Narrow vs wide transformations and what a shuffle is](../questions/spark-pyspark/sp-0004-narrow-vs-wide-transformations-shuffle.md) | spark-pyspark/core-concepts | easy | - |
+| [Spark architecture - driver, executors, cluster manager, jobs, stages and tasks](../questions/spark-pyspark/sp-0002-spark-architecture.md) | spark-pyspark/architecture | easy | - |
+| [Transformations vs actions and lazy evaluation in Spark](../questions/spark-pyspark/sp-0003-transformations-vs-actions-lazy-evaluation.md) | spark-pyspark/core-concepts | easy | - |
 | [A Spark job is stuck on its last few tasks](../questions/scenarios/sc-0001-spark-job-stuck-on-last-tasks-data-skew.md) | scenarios/spark-performance | medium | - |
+| [Adaptive Query Execution: what it changes at runtime](../questions/spark-pyspark/sp-0007-adaptive-query-execution.md) | spark-pyspark/performance-tuning | medium | - |
 | [Auto Loader vs COPY INTO on Databricks](../questions/databricks/db-0001-auto-loader-vs-copy-into.md) | databricks/ingestion | medium | - |
+| [Azure Data Factory pipelines: activities, linked services, datasets, integration runtimes and triggers](../questions/orchestration/orc-0003-adf-pipelines-activities-linked-services-triggers.md) | orchestration/azure-data-factory | medium | - |
+| [Dedupe keeping the latest record per key with a window](../questions/spark-pyspark/sp-0010-dedupe-latest-record-per-key-window.md) | spark-pyspark/window-functions | medium | - |
+| [Delta Lake: what does the transaction log give you?](../questions/warehousing-lakehouse/wl-0004-delta-lake-transaction-log.md) | warehousing-lakehouse/delta-lake | medium | - |
+| [Delta OPTIMIZE, Z-ORDER and liquid clustering](../questions/databricks/db-0003-optimize-zorder-liquid-clustering.md) | databricks/delta-performance | medium | - |
+| [Dependencies, retries, SLAs and failure alerts in an orchestrator](../questions/orchestration/orc-0002-dependencies-retries-slas-alerts.md) | orchestration/reliability | medium | - |
 | [Explain SCD Type 1, 2 and 3, and load a Type 2 dimension with MERGE](../questions/data-modeling/dm-0001-scd-types-and-scd2-merge.md) | data-modeling/slowly-changing-dimensions | medium | - |
+| [Full load vs incremental load, and the watermark approach](../questions/etl-elt-pipelines/etl-0002-full-vs-incremental-load-watermark.md) | etl-elt-pipelines/incremental-load | medium | - |
+| [Handling corrupt or bad records when reading files in Spark](../questions/spark-pyspark/sp-0011-handling-corrupt-records.md) | spark-pyspark/reading-data | medium | - |
+| [Incremental load in Azure Data Factory with a watermark and Lookup](../questions/azure/az-0003-adf-incremental-load-watermark.md) | azure/data-factory | medium | - |
+| [Job clusters vs all-purpose clusters vs serverless, and how to cut cost](../questions/databricks/db-0005-job-vs-all-purpose-vs-serverless-compute.md) | databricks/compute | medium | - |
+| [Lakeflow declarative pipelines (formerly DLT) with streaming tables, materialized views and expectations](../questions/databricks/db-0006-lakeflow-declarative-pipelines-expectations.md) | databricks/lakeflow-pipelines | medium | - |
+| [Medallion architecture: what goes in Bronze, Silver and Gold?](../questions/warehousing-lakehouse/wl-0002-medallion-architecture-bronze-silver-gold.md) | warehousing-lakehouse/medallion-architecture | medium | - |
+| [Parquet vs Avro vs ORC vs CSV and JSON](../questions/warehousing-lakehouse/wl-0003-parquet-vs-avro-vs-orc-vs-csv-json.md) | warehousing-lakehouse/file-formats | medium | - |
+| [Synapse dedicated SQL pool vs serverless SQL pool vs Databricks SQL](../questions/azure/az-0004-synapse-dedicated-vs-serverless-vs-databricks-sql.md) | azure/warehousing | medium | - |
+| [The small files problem in Spark and how to fix it](../questions/spark-pyspark/sp-0013-small-files-problem.md) | spark-pyspark/file-sizing | medium | - |
+| [Unity Catalog objects, managed vs external tables, and grants](../questions/databricks/db-0002-unity-catalog-objects-and-grants.md) | databricks/unity-catalog | medium | - |
+| [Why Python UDFs are slow in PySpark and what to use instead](../questions/spark-pyspark/sp-0009-python-udfs-slow-alternatives.md) | spark-pyspark/udfs | medium | - |
+| [cache() vs persist() and storage levels in Spark](../questions/spark-pyspark/sp-0006-cache-vs-persist-storage-levels.md) | spark-pyspark/caching | medium | - |
+| [partitionBy on write vs bucketing, and partition pruning](../questions/spark-pyspark/sp-0008-partitionby-vs-bucketing-partition-pruning.md) | spark-pyspark/data-layout | medium | - |
+| [Broadcast join vs sort-merge join vs shuffle hash join](../questions/spark-pyspark/sp-0005-spark-join-strategies.md) | spark-pyspark/joins | hard | - |
+| [Change data capture: log-based vs query-based vs triggers](../questions/etl-elt-pipelines/etl-0003-change-data-capture-methods.md) | etl-elt-pipelines/change-data-capture | hard | - |
+| [Design an Azure batch data pipeline end to end](../questions/azure/az-0005-design-azure-batch-pipeline-end-to-end.md) | azure/pipeline-design | hard | - |
+| [Executor memory and OOM errors in Spark - causes and fixes](../questions/spark-pyspark/sp-0012-executor-memory-and-oom-errors.md) | spark-pyspark/memory-management | hard | - |
+| [Securely connect Databricks to ADLS Gen2](../questions/azure/az-0002-secure-databricks-to-adls.md) | azure/security | hard | - |
 
 ## AWS Data Engineer
 
 | Question | Topic | Difficulty | Reported at |
 |---|---|---|---|
+| [Airflow basics: DAG, task, operator, sensor and scheduler](../questions/orchestration/orc-0001-airflow-dag-task-operator-sensor-scheduler.md) | orchestration/airflow-basics | easy | - |
+| [Data warehouse vs data lake vs lakehouse](../questions/warehousing-lakehouse/wl-0001-warehouse-vs-lake-vs-lakehouse.md) | warehousing-lakehouse/architecture | easy | - |
+| [Delta time travel and VACUUM](../questions/databricks/db-0004-delta-time-travel-and-vacuum.md) | databricks/delta-lake | easy | - |
 | [Difference between repartition and coalesce in Spark](../questions/spark-pyspark/sp-0001-repartition-vs-coalesce.md) | spark-pyspark/partitioning | easy | - |
+| [Narrow vs wide transformations and what a shuffle is](../questions/spark-pyspark/sp-0004-narrow-vs-wide-transformations-shuffle.md) | spark-pyspark/core-concepts | easy | - |
+| [Spark architecture - driver, executors, cluster manager, jobs, stages and tasks](../questions/spark-pyspark/sp-0002-spark-architecture.md) | spark-pyspark/architecture | easy | - |
+| [Transformations vs actions and lazy evaluation in Spark](../questions/spark-pyspark/sp-0003-transformations-vs-actions-lazy-evaluation.md) | spark-pyspark/core-concepts | easy | - |
 | [A Spark job is stuck on its last few tasks](../questions/scenarios/sc-0001-spark-job-stuck-on-last-tasks-data-skew.md) | scenarios/spark-performance | medium | - |
+| [Adaptive Query Execution: what it changes at runtime](../questions/spark-pyspark/sp-0007-adaptive-query-execution.md) | spark-pyspark/performance-tuning | medium | - |
 | [Auto Loader vs COPY INTO on Databricks](../questions/databricks/db-0001-auto-loader-vs-copy-into.md) | databricks/ingestion | medium | - |
+| [Dedupe keeping the latest record per key with a window](../questions/spark-pyspark/sp-0010-dedupe-latest-record-per-key-window.md) | spark-pyspark/window-functions | medium | - |
+| [Delta OPTIMIZE, Z-ORDER and liquid clustering](../questions/databricks/db-0003-optimize-zorder-liquid-clustering.md) | databricks/delta-performance | medium | - |
+| [Handling corrupt or bad records when reading files in Spark](../questions/spark-pyspark/sp-0011-handling-corrupt-records.md) | spark-pyspark/reading-data | medium | - |
+| [Job clusters vs all-purpose clusters vs serverless, and how to cut cost](../questions/databricks/db-0005-job-vs-all-purpose-vs-serverless-compute.md) | databricks/compute | medium | - |
+| [Lakeflow declarative pipelines (formerly DLT) with streaming tables, materialized views and expectations](../questions/databricks/db-0006-lakeflow-declarative-pipelines-expectations.md) | databricks/lakeflow-pipelines | medium | - |
+| [Medallion architecture: what goes in Bronze, Silver and Gold?](../questions/warehousing-lakehouse/wl-0002-medallion-architecture-bronze-silver-gold.md) | warehousing-lakehouse/medallion-architecture | medium | - |
+| [Parquet vs Avro vs ORC vs CSV and JSON](../questions/warehousing-lakehouse/wl-0003-parquet-vs-avro-vs-orc-vs-csv-json.md) | warehousing-lakehouse/file-formats | medium | - |
+| [The small files problem in Spark and how to fix it](../questions/spark-pyspark/sp-0013-small-files-problem.md) | spark-pyspark/file-sizing | medium | - |
+| [Unity Catalog objects, managed vs external tables, and grants](../questions/databricks/db-0002-unity-catalog-objects-and-grants.md) | databricks/unity-catalog | medium | - |
+| [Why Python UDFs are slow in PySpark and what to use instead](../questions/spark-pyspark/sp-0009-python-udfs-slow-alternatives.md) | spark-pyspark/udfs | medium | - |
+| [cache() vs persist() and storage levels in Spark](../questions/spark-pyspark/sp-0006-cache-vs-persist-storage-levels.md) | spark-pyspark/caching | medium | - |
+| [partitionBy on write vs bucketing, and partition pruning](../questions/spark-pyspark/sp-0008-partitionby-vs-bucketing-partition-pruning.md) | spark-pyspark/data-layout | medium | - |
+| [Broadcast join vs sort-merge join vs shuffle hash join](../questions/spark-pyspark/sp-0005-spark-join-strategies.md) | spark-pyspark/joins | hard | - |
+| [Change data capture: log-based vs query-based vs triggers](../questions/etl-elt-pipelines/etl-0003-change-data-capture-methods.md) | etl-elt-pipelines/change-data-capture | hard | - |
+| [Executor memory and OOM errors in Spark - causes and fixes](../questions/spark-pyspark/sp-0012-executor-memory-and-oom-errors.md) | spark-pyspark/memory-management | hard | - |
 
 ## GCP Data Engineer
 
-_No questions yet._
+| Question | Topic | Difficulty | Reported at |
+|---|---|---|---|
+| [Airflow basics: DAG, task, operator, sensor and scheduler](../questions/orchestration/orc-0001-airflow-dag-task-operator-sensor-scheduler.md) | orchestration/airflow-basics | easy | - |
 
 ## Databricks / Lakehouse Platform Engineer
 
 | Question | Topic | Difficulty | Reported at |
 |---|---|---|---|
+| [ADLS Gen2 vs Azure Blob Storage and the hierarchical namespace](../questions/azure/az-0001-adls-gen2-vs-blob-storage.md) | azure/storage | easy | - |
+| [Data warehouse vs data lake vs lakehouse](../questions/warehousing-lakehouse/wl-0001-warehouse-vs-lake-vs-lakehouse.md) | warehousing-lakehouse/architecture | easy | - |
+| [Delta time travel and VACUUM](../questions/databricks/db-0004-delta-time-travel-and-vacuum.md) | databricks/delta-lake | easy | - |
 | [Difference between repartition and coalesce in Spark](../questions/spark-pyspark/sp-0001-repartition-vs-coalesce.md) | spark-pyspark/partitioning | easy | - |
+| [Narrow vs wide transformations and what a shuffle is](../questions/spark-pyspark/sp-0004-narrow-vs-wide-transformations-shuffle.md) | spark-pyspark/core-concepts | easy | - |
+| [Spark architecture - driver, executors, cluster manager, jobs, stages and tasks](../questions/spark-pyspark/sp-0002-spark-architecture.md) | spark-pyspark/architecture | easy | - |
+| [Surrogate keys vs natural keys](../questions/data-modeling/dm-0005-surrogate-keys-vs-natural-keys.md) | data-modeling/keys | easy | - |
+| [Transformations vs actions and lazy evaluation in Spark](../questions/spark-pyspark/sp-0003-transformations-vs-actions-lazy-evaluation.md) | spark-pyspark/core-concepts | easy | - |
 | [A Spark job is stuck on its last few tasks](../questions/scenarios/sc-0001-spark-job-stuck-on-last-tasks-data-skew.md) | scenarios/spark-performance | medium | - |
+| [Adaptive Query Execution: what it changes at runtime](../questions/spark-pyspark/sp-0007-adaptive-query-execution.md) | spark-pyspark/performance-tuning | medium | - |
 | [Auto Loader vs COPY INTO on Databricks](../questions/databricks/db-0001-auto-loader-vs-copy-into.md) | databricks/ingestion | medium | - |
+| [Dedupe keeping the latest record per key with a window](../questions/spark-pyspark/sp-0010-dedupe-latest-record-per-key-window.md) | spark-pyspark/window-functions | medium | - |
+| [Deduplication: exactly-once vs at-least-once plus dedupe](../questions/etl-elt-pipelines/etl-0007-deduplication-exactly-once-vs-at-least-once.md) | etl-elt-pipelines/deduplication | medium | - |
+| [Delta Lake: what does the transaction log give you?](../questions/warehousing-lakehouse/wl-0004-delta-lake-transaction-log.md) | warehousing-lakehouse/delta-lake | medium | - |
+| [Delta OPTIMIZE, Z-ORDER and liquid clustering](../questions/databricks/db-0003-optimize-zorder-liquid-clustering.md) | databricks/delta-performance | medium | - |
+| [Dependencies, retries, SLAs and failure alerts in an orchestrator](../questions/orchestration/orc-0002-dependencies-retries-slas-alerts.md) | orchestration/reliability | medium | - |
 | [Explain SCD Type 1, 2 and 3, and load a Type 2 dimension with MERGE](../questions/data-modeling/dm-0001-scd-types-and-scd2-merge.md) | data-modeling/slowly-changing-dimensions | medium | - |
+| [Handling corrupt or bad records when reading files in Spark](../questions/spark-pyspark/sp-0011-handling-corrupt-records.md) | spark-pyspark/reading-data | medium | - |
+| [Idempotent pipelines and safe reruns](../questions/etl-elt-pipelines/etl-0004-idempotent-pipelines-safe-reruns.md) | etl-elt-pipelines/idempotency | medium | - |
+| [Job clusters vs all-purpose clusters vs serverless, and how to cut cost](../questions/databricks/db-0005-job-vs-all-purpose-vs-serverless-compute.md) | databricks/compute | medium | - |
+| [Lakeflow declarative pipelines (formerly DLT) with streaming tables, materialized views and expectations](../questions/databricks/db-0006-lakeflow-declarative-pipelines-expectations.md) | databricks/lakeflow-pipelines | medium | - |
+| [Medallion architecture: what goes in Bronze, Silver and Gold?](../questions/warehousing-lakehouse/wl-0002-medallion-architecture-bronze-silver-gold.md) | warehousing-lakehouse/medallion-architecture | medium | - |
+| [Synapse dedicated SQL pool vs serverless SQL pool vs Databricks SQL](../questions/azure/az-0004-synapse-dedicated-vs-serverless-vs-databricks-sql.md) | azure/warehousing | medium | - |
+| [The small files problem in Spark and how to fix it](../questions/spark-pyspark/sp-0013-small-files-problem.md) | spark-pyspark/file-sizing | medium | - |
+| [Unity Catalog objects, managed vs external tables, and grants](../questions/databricks/db-0002-unity-catalog-objects-and-grants.md) | databricks/unity-catalog | medium | - |
+| [Why Python UDFs are slow in PySpark and what to use instead](../questions/spark-pyspark/sp-0009-python-udfs-slow-alternatives.md) | spark-pyspark/udfs | medium | - |
+| [cache() vs persist() and storage levels in Spark](../questions/spark-pyspark/sp-0006-cache-vs-persist-storage-levels.md) | spark-pyspark/caching | medium | - |
+| [partitionBy on write vs bucketing, and partition pruning](../questions/spark-pyspark/sp-0008-partitionby-vs-bucketing-partition-pruning.md) | spark-pyspark/data-layout | medium | - |
+| [Backfill a year of history without breaking the daily job](../questions/etl-elt-pipelines/etl-0006-backfill-a-year-without-breaking-daily-job.md) | etl-elt-pipelines/backfill | hard | - |
+| [Broadcast join vs sort-merge join vs shuffle hash join](../questions/spark-pyspark/sp-0005-spark-join-strategies.md) | spark-pyspark/joins | hard | - |
+| [Delta Lake vs Apache Iceberg vs Apache Hudi](../questions/warehousing-lakehouse/wl-0005-delta-lake-vs-iceberg-vs-hudi.md) | warehousing-lakehouse/table-formats | hard | - |
+| [Design a dimensional model for a food delivery app](../questions/data-modeling/dm-0006-dimensional-model-for-food-delivery-app.md) | data-modeling/dimensional-modeling | hard | - |
+| [Design an Azure batch data pipeline end to end](../questions/azure/az-0005-design-azure-batch-pipeline-end-to-end.md) | azure/pipeline-design | hard | - |
+| [Executor memory and OOM errors in Spark - causes and fixes](../questions/spark-pyspark/sp-0012-executor-memory-and-oom-errors.md) | spark-pyspark/memory-management | hard | - |
+| [How do you tune a slow SQL query?](../questions/sql/sql-0013-tune-a-slow-sql-query.md) | sql/performance-tuning | hard | - |
+| [Late-arriving data and how to handle it](../questions/etl-elt-pipelines/etl-0005-late-arriving-data.md) | etl-elt-pipelines/late-arriving-data | hard | - |
+| [Securely connect Databricks to ADLS Gen2](../questions/azure/az-0002-secure-databricks-to-adls.md) | azure/security | hard | - |
 
 ## Snowflake Developer
 
@@ -81,22 +280,67 @@ _No questions yet._
 
 ## Streaming Engineer
 
-_No questions yet._
+| Question | Topic | Difficulty | Reported at |
+|---|---|---|---|
+| [Deduplication: exactly-once vs at-least-once plus dedupe](../questions/etl-elt-pipelines/etl-0007-deduplication-exactly-once-vs-at-least-once.md) | etl-elt-pipelines/deduplication | medium | - |
+| [Lakeflow declarative pipelines (formerly DLT) with streaming tables, materialized views and expectations](../questions/databricks/db-0006-lakeflow-declarative-pipelines-expectations.md) | databricks/lakeflow-pipelines | medium | - |
+| [Parquet vs Avro vs ORC vs CSV and JSON](../questions/warehousing-lakehouse/wl-0003-parquet-vs-avro-vs-orc-vs-csv-json.md) | warehousing-lakehouse/file-formats | medium | - |
+| [Change data capture: log-based vs query-based vs triggers](../questions/etl-elt-pipelines/etl-0003-change-data-capture-methods.md) | etl-elt-pipelines/change-data-capture | hard | - |
+| [Late-arriving data and how to handle it](../questions/etl-elt-pipelines/etl-0005-late-arriving-data.md) | etl-elt-pipelines/late-arriving-data | hard | - |
 
 ## ETL / BI Developer
 
 | Question | Topic | Difficulty | Reported at |
 |---|---|---|---|
+| [Count word frequency and find duplicates with dict and Counter](../questions/python/py-0003-word-frequency-and-duplicates-counter.md) | python/collections | easy | - |
+| [ETL vs ELT and when to choose each](../questions/etl-elt-pipelines/etl-0001-etl-vs-elt.md) | etl-elt-pipelines/etl-vs-elt | easy | - |
 | [Find the second highest salary in each department](../questions/sql/sql-0001-second-highest-salary-per-department.md) | sql/window-functions | easy | - |
+| [List vs tuple vs set vs dict, and when to use each](../questions/python/py-0001-list-tuple-set-dict.md) | python/data-structures | easy | - |
+| [RANK vs DENSE_RANK vs ROW_NUMBER](../questions/sql/sql-0004-rank-dense-rank-row-number.md) | sql/window-functions | easy | - |
+| [SQL join types and how many rows a join returns](../questions/sql/sql-0007-join-types-and-row-counts.md) | sql/joins | easy | - |
+| [Star schema vs snowflake schema](../questions/data-modeling/dm-0002-star-schema-vs-snowflake-schema.md) | data-modeling/dimensional-modeling | easy | - |
+| [Surrogate keys vs natural keys](../questions/data-modeling/dm-0005-surrogate-keys-vs-natural-keys.md) | data-modeling/keys | easy | - |
+| [UNION vs UNION ALL, and COUNT(*) vs COUNT(col) vs COUNT(DISTINCT col)](../questions/sql/sql-0014-union-vs-union-all-and-count-variants.md) | sql/set-operations | easy | - |
+| [WHERE vs HAVING and the logical order of a SQL query](../questions/sql/sql-0008-where-vs-having-and-execution-order.md) | sql/aggregation | easy | - |
+| [Azure Data Factory pipelines: activities, linked services, datasets, integration runtimes and triggers](../questions/orchestration/orc-0003-adf-pipelines-activities-linked-services-triggers.md) | orchestration/azure-data-factory | medium | - |
+| [Customers who bought in January but not in February](../questions/sql/sql-0010-bought-in-january-not-february.md) | sql/anti-join | medium | - |
+| [Delete duplicate rows and keep only one copy](../questions/sql/sql-0003-delete-duplicate-rows.md) | sql/deduplication | medium | - |
 | [Explain SCD Type 1, 2 and 3, and load a Type 2 dimension with MERGE](../questions/data-modeling/dm-0001-scd-types-and-scd2-merge.md) | data-modeling/slowly-changing-dimensions | medium | - |
+| [Fact table types and additive, semi-additive and non-additive measures](../questions/data-modeling/dm-0003-fact-table-types-and-measure-additivity.md) | data-modeling/fact-tables | medium | - |
+| [Flatten a nested JSON into flat columns](../questions/python/py-0004-flatten-nested-json.md) | python/json | medium | - |
+| [Full load vs incremental load, and the watermark approach](../questions/etl-elt-pipelines/etl-0002-full-vs-incremental-load-watermark.md) | etl-elt-pipelines/incremental-load | medium | - |
+| [Incremental load in Azure Data Factory with a watermark and Lookup](../questions/azure/az-0003-adf-incremental-load-watermark.md) | azure/data-factory | medium | - |
+| [Month-over-month revenue growth with LAG](../questions/sql/sql-0009-month-over-month-growth-with-lag.md) | sql/window-functions | medium | - |
+| [Pivot rows into columns with conditional aggregation](../questions/sql/sql-0012-pivot-rows-to-columns.md) | sql/pivot | medium | - |
+| [Read a huge file line by line with generators and yield](../questions/python/py-0002-generators-read-huge-file.md) | python/generators | medium | - |
+| [Read a large CSV in chunks with pandas, and when to move to PySpark](../questions/python/py-0007-pandas-chunked-csv-and-when-to-use-pyspark.md) | python/pandas | medium | - |
+| [Running total and 7-day moving average of daily sales](../questions/sql/sql-0005-running-total-and-moving-average.md) | sql/window-functions | medium | - |
+| [Shallow copy vs deep copy, and the mutable default argument trap](../questions/python/py-0005-shallow-vs-deep-copy-mutable-default.md) | python/objects-and-references | medium | - |
+| [Synapse dedicated SQL pool vs serverless SQL pool vs Databricks SQL](../questions/azure/az-0004-synapse-dedicated-vs-serverless-vs-databricks-sql.md) | azure/warehousing | medium | - |
+| [Top 3 products by revenue in each category](../questions/sql/sql-0006-top-3-products-per-category.md) | sql/top-n-per-group | medium | - |
+| [What is the grain of a fact table, and why declare it first?](../questions/data-modeling/dm-0004-declaring-the-grain-of-a-fact-table.md) | data-modeling/grain | medium | - |
+| [Write a timing and logging decorator for pipeline functions](../questions/python/py-0008-timing-logging-decorator.md) | python/decorators | medium | - |
+| [Handle API errors with retries and exponential backoff](../questions/python/py-0006-retry-with-exponential-backoff.md) | python/error-handling | hard | - |
 
 ## DataOps Engineer
 
-_No questions yet._
+| Question | Topic | Difficulty | Reported at |
+|---|---|---|---|
+| [Airflow basics: DAG, task, operator, sensor and scheduler](../questions/orchestration/orc-0001-airflow-dag-task-operator-sensor-scheduler.md) | orchestration/airflow-basics | easy | - |
+| [Dependencies, retries, SLAs and failure alerts in an orchestrator](../questions/orchestration/orc-0002-dependencies-retries-slas-alerts.md) | orchestration/reliability | medium | - |
+| [Idempotent pipelines and safe reruns](../questions/etl-elt-pipelines/etl-0004-idempotent-pipelines-safe-reruns.md) | etl-elt-pipelines/idempotency | medium | - |
+| [Job clusters vs all-purpose clusters vs serverless, and how to cut cost](../questions/databricks/db-0005-job-vs-all-purpose-vs-serverless-compute.md) | databricks/compute | medium | - |
+| [Write a timing and logging decorator for pipeline functions](../questions/python/py-0008-timing-logging-decorator.md) | python/decorators | medium | - |
+| [Backfill a year of history without breaking the daily job](../questions/etl-elt-pipelines/etl-0006-backfill-a-year-without-breaking-daily-job.md) | etl-elt-pipelines/backfill | hard | - |
+| [Handle API errors with retries and exponential backoff](../questions/python/py-0006-retry-with-exponential-backoff.md) | python/error-handling | hard | - |
+| [Securely connect Databricks to ADLS Gen2](../questions/azure/az-0002-secure-databricks-to-adls.md) | azure/security | hard | - |
 
 ## AI / GenAI Data Engineer
 
-_No questions yet._
+| Question | Topic | Difficulty | Reported at |
+|---|---|---|---|
+| [Flatten a nested JSON into flat columns](../questions/python/py-0004-flatten-nested-json.md) | python/json | medium | - |
+| [Handle API errors with retries and exponential backoff](../questions/python/py-0006-retry-with-exponential-backoff.md) | python/error-handling | hard | - |
 
 ---
 

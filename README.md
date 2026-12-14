@@ -27,21 +27,21 @@ Every question is written **once** and appears in all of these lists, so you nev
 ## What's in the repo
 
 <!-- COUNTS:START -->
-**6 questions** with full answers and **0 interview experiences** so far.
+**68 questions** with full answers and **0 interview experiences** so far.
 
 | Topic | Questions |
 |---|---|
-| [SQL](questions/sql/) | 2 |
-| [Python](questions/python/) | 0 |
-| [Spark and PySpark](questions/spark-pyspark/) | 1 |
-| [Data modeling](questions/data-modeling/) | 1 |
-| [Warehousing and lakehouse](questions/warehousing-lakehouse/) | 0 |
-| [ETL and ELT pipelines](questions/etl-elt-pipelines/) | 0 |
-| [Orchestration](questions/orchestration/) | 0 |
+| [SQL](questions/sql/) | 14 |
+| [Python](questions/python/) | 8 |
+| [Spark and PySpark](questions/spark-pyspark/) | 13 |
+| [Data modeling](questions/data-modeling/) | 6 |
+| [Warehousing and lakehouse](questions/warehousing-lakehouse/) | 5 |
+| [ETL and ELT pipelines](questions/etl-elt-pipelines/) | 7 |
+| [Orchestration](questions/orchestration/) | 3 |
 | [Streaming](questions/streaming/) | 0 |
-| [Databricks](questions/databricks/) | 1 |
+| [Databricks](questions/databricks/) | 6 |
 | [Snowflake](questions/snowflake/) | 0 |
-| [Azure](questions/azure/) | 0 |
+| [Azure](questions/azure/) | 5 |
 | [AWS](questions/aws/) | 0 |
 | [GCP](questions/gcp/) | 0 |
 | [Data quality and governance](questions/data-quality-governance/) | 0 |
