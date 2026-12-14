@@ -1,0 +1,152 @@
+# Allowed tag values. scripts/build_indexes.py rejects any file that uses a value not listed here.
+# Add a new value here first, then use it in a question or experience file.
+
+topics:
+  sql: SQL
+  python: Python
+  spark-pyspark: Spark and PySpark
+  data-modeling: Data modeling
+  warehousing-lakehouse: Warehousing and lakehouse
+  etl-elt-pipelines: ETL and ELT pipelines
+  orchestration: Orchestration
+  streaming: Streaming
+  databricks: Databricks
+  snowflake: Snowflake
+  azure: Azure
+  aws: AWS
+  gcp: GCP
+  data-quality-governance: Data quality and governance
+  devops-dataops: DevOps and DataOps
+  genai-data: GenAI data engineering
+  system-design: System design
+  scenarios: Scenarios and troubleshooting
+  behavioral: Behavioral and managerial
+
+levels:
+  fresher: Fresher (0 to 1 year)
+  1-3y: Junior (1 to 3 years)
+  3-5y: Mid (3 to 5 years)
+  5-8y: Senior (5 to 8 years)
+  8y-plus: Lead or architect (8+ years)
+
+difficulty:
+  easy: Easy
+  medium: Medium
+  hard: Hard
+
+roles:
+  data-engineer: Data Engineer
+  analytics-engineer: Analytics Engineer
+  big-data-engineer: Big Data / Spark Engineer
+  azure-data-engineer: Azure Data Engineer
+  aws-data-engineer: AWS Data Engineer
+  gcp-data-engineer: GCP Data Engineer
+  lakehouse-platform-engineer: Databricks / Lakehouse Platform Engineer
+  snowflake-developer: Snowflake Developer
+  streaming-engineer: Streaming Engineer
+  etl-bi-developer: ETL / BI Developer
+  dataops-engineer: DataOps Engineer
+  genai-data-engineer: AI / GenAI Data Engineer
+
+rounds:
+  screening: Screening / phone round
+  online-assessment: Online assessment
+  sql-live: SQL live coding
+  coding: Python / DSA coding
+  pyspark: PySpark coding
+  scenario: Scenario / troubleshooting
+  data-modeling: Data modeling
+  system-design: System design
+  managerial: Managerial
+  behavioral: Behavioral
+  hr: HR
+
+platforms:
+  generic-sql: Any SQL engine
+  postgres: PostgreSQL
+  mysql: MySQL
+  sql-server: SQL Server
+  python: Python
+  spark: Apache Spark
+  databricks: Databricks
+  delta-lake: Delta Lake
+  iceberg: Apache Iceberg
+  snowflake: Snowflake
+  dbt: dbt
+  airflow: Apache Airflow
+  kafka: Apache Kafka
+  azure-data-factory: Azure Data Factory
+  adls: Azure Data Lake Storage
+  synapse: Azure Synapse
+  fabric: Microsoft Fabric
+  event-hubs: Azure Event Hubs
+  aws-glue: AWS Glue
+  aws-emr: Amazon EMR
+  redshift: Amazon Redshift
+  athena: Amazon Athena
+  s3: Amazon S3
+  kinesis: Amazon Kinesis
+  bigquery: Google BigQuery
+  dataflow: Google Dataflow
+  power-bi: Power BI
+
+# Company tags are grouped so the company pages can be sorted by kind of company.
+company_groups:
+  global-product: Global product companies
+  india-product: Indian product companies and startups
+  bank-gcc: Banks and global capability centres
+  it-services: IT services
+  consulting-analytics: Consulting and analytics firms
+  platform-vendor: Data platform vendors
+
+companies:
+  amazon: {name: Amazon, group: global-product}
+  google: {name: Google, group: global-product}
+  microsoft: {name: Microsoft, group: global-product}
+  meta: {name: Meta, group: global-product}
+  walmart: {name: Walmart Global Tech, group: global-product}
+  uber: {name: Uber, group: global-product}
+  flipkart: {name: Flipkart, group: india-product}
+  swiggy: {name: Swiggy, group: india-product}
+  zomato: {name: Zomato, group: india-product}
+  phonepe: {name: PhonePe, group: india-product}
+  razorpay: {name: Razorpay, group: india-product}
+  paytm: {name: Paytm, group: india-product}
+  goldman-sachs: {name: Goldman Sachs, group: bank-gcc}
+  jpmorgan: {name: JPMorgan Chase, group: bank-gcc}
+  american-express: {name: American Express, group: bank-gcc}
+  tcs: {name: TCS, group: it-services}
+  infosys: {name: Infosys, group: it-services}
+  wipro: {name: Wipro, group: it-services}
+  hcltech: {name: HCLTech, group: it-services}
+  cognizant: {name: Cognizant, group: it-services}
+  capgemini: {name: Capgemini, group: it-services}
+  ltimindtree: {name: LTIMindtree, group: it-services}
+  tech-mahindra: {name: Tech Mahindra, group: it-services}
+  accenture: {name: Accenture, group: consulting-analytics}
+  deloitte: {name: Deloitte, group: consulting-analytics}
+  ey: {name: EY, group: consulting-analytics}
+  pwc: {name: PwC, group: consulting-analytics}
+  kpmg: {name: KPMG, group: consulting-analytics}
+  tiger-analytics: {name: Tiger Analytics, group: consulting-analytics}
+  fractal: {name: Fractal, group: consulting-analytics}
+  latentview: {name: LatentView Analytics, group: consulting-analytics}
+  mu-sigma: {name: Mu Sigma, group: consulting-analytics}
+  databricks: {name: Databricks, group: platform-vendor}
+  snowflake: {name: Snowflake, group: platform-vendor}
+
+source_types:
+  darunz-core: Written by Darunz as a core concept question
+  linkedin-post: Public LinkedIn post
+  ambitionbox: AmbitionBox review
+  glassdoor: Glassdoor review
+  gfg: GeeksforGeeks interview experience
+  leetcode-discuss: LeetCode Discuss post
+  reddit: Reddit post
+  student-report: Report from a Darunz student or candidate
+
+outcomes:
+  selected: Selected
+  rejected: Rejected
+  pending: Result pending
+  unknown: Unknown

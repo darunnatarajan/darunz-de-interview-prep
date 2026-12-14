@@ -1,0 +1,28 @@
+name: Suggest a question
+description: Suggest a data engineering interview question that should be covered.
+title: "[Question] Short title"
+labels: ["question-suggestion"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: Write it the way the interviewer asked it.
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: SQL, PySpark, Databricks, Azure, system design...
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where was it asked? (optional)
+      placeholder: Company, role and experience level, if you know
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

@@ -1,0 +1,76 @@
+name: Share an interview experience
+description: Tell us about a data engineering interview you had, or point to one shared publicly.
+title: "[Experience] Company, role, month"
+labels: ["experience"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping the next candidate. Your experience will be summarized in our own words.
+        Please don't share anything marked confidential or under NDA. You can stay anonymous.
+  - type: input
+    id: company
+    attributes:
+      label: Company
+    validations:
+      required: true
+  - type: input
+    id: role
+    attributes:
+      label: Role you interviewed for
+      placeholder: Data Engineer, Azure Data Engineer, Analytics Engineer...
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Your experience at the time
+      options:
+        - Fresher (0 to 1 year)
+        - 1 to 3 years
+        - 3 to 5 years
+        - 5 to 8 years
+        - 8+ years
+    validations:
+      required: true
+  - type: input
+    id: month
+    attributes:
+      label: Month of the interview
+      placeholder: 2026-11
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Selected
+        - Rejected
+        - Result pending
+        - Prefer not to say
+  - type: textarea
+    id: rounds
+    attributes:
+      label: Rounds and questions asked
+      description: List each round, its format, and the questions you remember.
+    validations:
+      required: true
+  - type: textarea
+    id: tips
+    attributes:
+      label: Tips for others
+  - type: input
+    id: source
+    attributes:
+      label: Link to a public post (optional)
+      description: If this experience was shared publicly, for example on LinkedIn, paste the link.
+  - type: dropdown
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - Keep me anonymous
+        - Credit me by my GitHub username
+    validations:
+      required: true

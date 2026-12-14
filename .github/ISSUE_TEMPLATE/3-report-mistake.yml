@@ -1,0 +1,18 @@
+name: Report a mistake
+description: Point out an error or an outdated answer.
+title: "[Fix] Question id or title"
+labels: ["fix"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: Question file or link
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      description: Link to the official documentation if it helps.
+    validations:
+      required: true
