@@ -2,9 +2,11 @@
 
 Free interview questions **with full answers**, real interview experiences and study plans for data engineering roles, across every major platform: SQL, Python, Spark, Databricks, Snowflake, Azure, AWS, GCP, data modeling, streaming, system design and more.
 
+**Practise online:** [open the practice app](https://darunnatarajan.github.io/darunz-de-interview-prep/app/) to filter questions, read the answers and tick them off as you go.
+
 Built by **Darunz** for my students and my network. Use it to upskill, practise one round at a time, and walk into your interview knowing what gets asked.
 
-> **Status:** the structure is ready and questions are being added topic by topic, starting with SQL and Spark. Watch the repo (top right) to get notified as new questions land.
+> **Status:** every topic now has questions with full answers, and real interview experiences are coming next. Watch the repo (top right) to get notified as new questions land.
 
 ---
 
@@ -21,7 +23,7 @@ Pick the way you want to study:
 | Go deep on one tool or cloud | [by-platform](by-platform/) |
 | Learn one subject end to end | [questions](questions/) |
 | Read what real candidates were asked | [experiences](experiences/) |
-| Practise in a simple app and tick questions off | [app](app/) |
+| Practise in a simple app and tick questions off | [practice app](https://darunnatarajan.github.io/darunz-de-interview-prep/app/) |
 
 Every question is written **once** and appears in all of these lists, so you never study the same thing twice.
 

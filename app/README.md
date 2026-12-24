@@ -11,7 +11,8 @@ A one-page app for reading the questions and tracking your progress.
 ## How to open it
 
 - **On your computer:** download or clone the repo, then open `app/index.html` in a browser. You need to be online for the fonts and for the Markdown and diagram libraries.
-- **On the web:** once the repo is public, turn on GitHub Pages (Settings, Pages, deploy from the `main` branch, root folder). The app is then at `https://<user>.github.io/darunz-de-interview-prep/app/`.
+- **On the web:** open https://darunnatarajan.github.io/darunz-de-interview-prep/app/
+- **To turn on GitHub Pages:** Settings, Pages, Build and deployment, Deploy from a branch, `main`, `/ (root)`. The `.nojekyll` file in the root makes GitHub serve the files as they are.
 
 ## How it is built
 
