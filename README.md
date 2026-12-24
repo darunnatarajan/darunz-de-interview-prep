@@ -21,35 +21,36 @@ Pick the way you want to study:
 | Go deep on one tool or cloud | [by-platform](by-platform/) |
 | Learn one subject end to end | [questions](questions/) |
 | Read what real candidates were asked | [experiences](experiences/) |
+| Practise in a simple app and tick questions off | [app](app/) |
 
 Every question is written **once** and appears in all of these lists, so you never study the same thing twice.
 
 ## What's in the repo
 
 <!-- COUNTS:START -->
-**68 questions** with full answers and **0 interview experiences** so far.
+**134 questions** with full answers and **0 interview experiences** so far.
 
 | Topic | Questions |
 |---|---|
-| [SQL](questions/sql/) | 14 |
+| [SQL](questions/sql/) | 20 |
 | [Python](questions/python/) | 8 |
-| [Spark and PySpark](questions/spark-pyspark/) | 13 |
+| [Spark and PySpark](questions/spark-pyspark/) | 17 |
 | [Data modeling](questions/data-modeling/) | 6 |
 | [Warehousing and lakehouse](questions/warehousing-lakehouse/) | 5 |
 | [ETL and ELT pipelines](questions/etl-elt-pipelines/) | 7 |
 | [Orchestration](questions/orchestration/) | 3 |
-| [Streaming](questions/streaming/) | 0 |
+| [Streaming](questions/streaming/) | 6 |
 | [Databricks](questions/databricks/) | 6 |
-| [Snowflake](questions/snowflake/) | 0 |
+| [Snowflake](questions/snowflake/) | 6 |
 | [Azure](questions/azure/) | 5 |
-| [AWS](questions/aws/) | 0 |
-| [GCP](questions/gcp/) | 0 |
-| [Data quality and governance](questions/data-quality-governance/) | 0 |
-| [DevOps and DataOps](questions/devops-dataops/) | 0 |
-| [GenAI data engineering](questions/genai-data/) | 0 |
-| [System design](questions/system-design/) | 0 |
-| [Scenarios and troubleshooting](questions/scenarios/) | 1 |
-| [Behavioral and managerial](questions/behavioral/) | 0 |
+| [AWS](questions/aws/) | 6 |
+| [GCP](questions/gcp/) | 5 |
+| [Data quality and governance](questions/data-quality-governance/) | 5 |
+| [DevOps and DataOps](questions/devops-dataops/) | 5 |
+| [GenAI data engineering](questions/genai-data/) | 5 |
+| [System design](questions/system-design/) | 5 |
+| [Scenarios and troubleshooting](questions/scenarios/) | 9 |
+| [Behavioral and managerial](questions/behavioral/) | 5 |
 <!-- COUNTS:END -->
 
 Coming next: system design case studies, practice datasets with exercises, one-page cheat sheets, 60-minute mock interview sets and study roadmaps for each level.

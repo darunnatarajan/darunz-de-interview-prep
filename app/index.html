@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darunz DE interview prep</title>
+<meta name="claude:search" content="A practice app for data engineering interview questions. You filter questions by topic, level, difficulty, round, role and platform, read the full answer, and mark each one done or to revise, with progress shown per topic. It looks like a survey map with a sea blue header and topic tiles. Also called a question bank, flashcard tracker or interview prep checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#bfe3ee,#123441);--land:light-dark(#fbfbf2,#0d1c24);--card:light-dark(#ffffff,#132a35);
+--ink:light-dark(#13242e,#e8f1f2);--soft:light-dark(#4b5d66,#a9bec4);--line:light-dark(#d9dccb,#24414e);
+--brown:light-dark(#a8551b,#e39a5f);--mag:light-dark(#d6127e,#ff5fb3);--code:light-dark(#f1f3e8,#0a161c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--land);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"Overpass Mono",ui-monospace,monospace;font-size:.9em}
+a{color:var(--mag)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--sea);padding:22px 0 18px}
+h1{font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 6px}
+.lede{margin:0;color:var(--soft);max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-weight:600}
+.stats b{font-size:26px;font-weight:800;margin-right:4px}
+.stats .d b{color:var(--mag)}.stats .r b{color:var(--brown)}
+.saved{font-size:13px;color:var(--soft);margin-top:6px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px;margin:16px 0 0}
+.tile{display:block;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;min-height:44px}
+.tile.on{border-color:var(--mag);box-shadow:inset 0 0 0 1px var(--mag)}
+.tile .n{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.tile .n span{color:var(--soft);font-weight:400;font-size:13px;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--mag)}.bar i+i{background:var(--brown)}
+.tile.empty{opacity:.55}
+.filters{position:sticky;top:0;z-index:5;background:var(--land);border-bottom:1px solid var(--line);padding:10px 0}
+.frow{display:flex;flex-wrap:wrap;gap:8px}
+.frow input[type=search]{flex:1 1 220px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.frow select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;flex:1 1 140px;max-width:220px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.main{background:var(--ink);color:var(--land);border-color:var(--ink)}
+.count{font-size:14px;color:var(--soft);margin:12px 0 4px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.link{background:none;border:0;color:var(--mag);font-weight:600;padding:8px 0;min-height:44px}
+ul.list{list-style:none;margin:0 0 40px;padding:0}
+.q{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:12px 0}
+.tick{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-weight:800;font-size:18px}
+.tick.done{background:var(--mag);border-color:var(--mag);color:#fff}
+.tick.revise{border-color:var(--brown);color:var(--brown)}
+.q a.t{display:block;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;line-height:1.3}
+.q a.t:hover{text-decoration:underline}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:13px;color:var(--soft)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--card)}
+.pill.easy{border-color:#2b8a5c}.pill.medium{border-color:var(--brown)}.pill.hard{border-color:var(--mag)}
+.star{flex:none;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--soft)}
+.star.on{color:var(--brown)}
+.empty-note{padding:30px 0;color:var(--soft)}
+/* question view */
+#view{display:none}
+body.reading #view{display:block}body.reading #home{display:none}
+.vbar{position:sticky;top:0;z-index:5;background:var(--sea);border-bottom:1px solid var(--line)}
+.vbar .wrap{display:flex;gap:8px;align-items:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.vbar .sp{flex:1}
+article{max-width:780px;margin:0 auto;padding:18px 16px 60px}
+article h2.title{font-size:clamp(26px,4.5vw,38px);line-height:1.1;margin:6px 0 10px;font-weight:800}
+.doc h2{font-size:21px;margin:28px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.doc h3{font-size:18px;margin:20px 0 6px}
+.doc pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;line-height:1.45}
+.doc pre code{font-size:inherit}
+.doc :not(pre)>code{background:var(--code);padding:1px 5px;border-radius:4px}
+.doc table{border-collapse:collapse;font-size:14px;margin:10px 0;display:block;overflow-x:auto;max-width:100%}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.doc th{background:var(--code)}
+.doc blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--brown);color:var(--soft)}
+.doc .mermaid{background:#fff;border-radius:8px;padding:10px;overflow-x:auto;text-align:center}
+.reveal{margin:20px 0;padding:18px;border:2px dashed var(--line);border-radius:12px;text-align:center}
+.reveal p{margin:0 0 10px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.acts .on.d{background:var(--mag);border-color:var(--mag);color:#fff}
+.acts .on.r{background:var(--brown);border-color:var(--brown);color:#fff}
+.pos{font-size:13px;color:var(--soft)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:min(560px,92vw);padding:18px}
+dialog::backdrop{background:#0008}
+dialog textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:8px;background:var(--land);padding:8px;font-size:14px}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){.tile,.tick{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div id="home">
+<header><div class="wrap">
+  <h1>Darunz DE interview prep</h1>
+  <p class="lede">Data engineering interview questions with full answers. Pick a topic, read, and tick each one off as you practise.</p>
+  <div class="stats" id="stats"></div>
+  <div class="saved" id="saved">Your ticks are saved in this browser.</div>
+  <div class="map" id="map"></div>
+</div></header>
+<div class="filters"><div class="wrap">
+  <div class="frow">
+    <input type="search" id="f-q" placeholder="Search questions" aria-label="Search questions">
+    <select id="f-topic" aria-label="Topic"></select>
+    <select id="f-level" aria-label="Level"></select>
+    <select id="f-diff" aria-label="Difficulty"></select>
+    <select id="f-round" aria-label="Interview round"></select>
+    <select id="f-role" aria-label="Role"></select>
+    <select id="f-plat" aria-label="Platform"></select>
+    <select id="f-status" aria-label="Status">
+      <option value="">Any status</option><option value="new">Not started</option>
+      <option value="revise">To revise</option><option value="done">Done</option><option value="star">Starred</option>
+    </select>
+  </div>
+</div></div>
+<main class="wrap">
+  <div class="count"><span id="count"></span>
+    <span><button class="link" id="random">Pick a random question</button> &nbsp; <button class="link" id="clear">Clear filters</button></span></div>
+  <ul class="list" id="list"></ul>
+</main>
+<footer><div class="wrap">
+  <p><strong>Darunz</strong> · Darun N · Chennai</p>
+  <p>
+    <button class="btn" id="exp">Copy my progress</button>
+    <button class="btn" id="imp">Paste progress</button>
+    <label><input type="checkbox" id="hide"> Hide answers until I tap Show answer</label>
+  </p>
+</div></footer>
+</div>
+
+<div id="view">
+  <div class="vbar"><div class="wrap">
+    <button class="btn" id="back">Back to list</button>
+    <span class="pos" id="pos"></span><span class="sp"></span>
+    <button class="btn" id="prev" aria-label="Previous question">Previous</button>
+    <button class="btn" id="next" aria-label="Next question">Next</button>
+  </div></div>
+  <article>
+    <div class="meta" id="v-meta"></div>
+    <h2 class="title" id="v-title"></h2>
+    <div class="doc" id="v-q"></div>
+    <div class="reveal" id="v-reveal" hidden><p>Try answering out loud first.</p><button class="btn main" id="show">Show answer</button></div>
+    <div class="doc" id="v-a"></div>
+    <div class="acts">
+      <button class="btn d" id="a-done">Mark done</button>
+      <button class="btn r" id="a-rev">Revise later</button>
+      <button class="btn" id="a-star">Star</button>
+      <button class="btn" id="a-next">Next question</button>
+    </div>
+    <p class="pos" id="v-path"></p>
+  </article>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlg-form">
+    <h3 id="dlg-t" style="margin-top:0"></h3>
+    <p id="dlg-p" style="color:var(--soft)"></p>
+    <textarea id="dlg-x" aria-label="Progress text"></textarea>
+    <p style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:0">
+      <button class="btn" value="cancel">Close</button>
+      <button class="btn main" id="dlg-ok" value="ok">Load progress</button>
+    </p>
+  </form>
+</dialog>
+
+<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/lib/marked.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+{
+const D = window.DARUNZ_DATA || {questions: [], topics: {}, levels: {}, difficulty: {}, roles: {}, rounds: {}, platforms: {}};
+const Q = D.questions;
+const byId = Object.fromEntries(Q.map(q => [q.id, q]));
+const byFile = Object.fromEntries(Q.map(q => [q.file, q.id]));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const LS = 'darunz-de-prep-v1', LSF = 'darunz-de-prep-filters-v1', LSH = 'darunz-de-prep-hide-v1';
+
+// ---------- progress store: this browser first, the Claude account when the page runs there ----------
+let state = {};
+try { state = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { state = {}; }
+const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} };
+let cloud = null;
+const queue = {};
+function push(id) {
+  if (!cloud) return;
+  const rec = state[id] || {s: '', star: false, t: Date.now()};
+  queue[id] = (queue[id] || Promise.resolve()).then(() =>
+    cloud.db.doc('data/users/' + cloud.uid + '/' + id).set({q: id, s: rec.s || '', star: !!rec.star, t: rec.t || Date.now()})
+  ).catch(() => { $('saved').textContent = 'Could not save to your Claude account just now. Your ticks are still saved in this browser.'; });
+}
+function setRec(id, patch) {
+  state[id] = Object.assign({s: '', star: false}, state[id], patch, {t: Date.now()});
+  saveLocal(); push(id); render();
+}
+async function connect() {
+  try {
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user) return;
+    const uid = await user.id();
+    if (!uid) return;
+    cloud = {db, uid};
+    let first = true;
+    db.collection('data/users/' + uid).onSnapshot(snap => {
+      const seen = new Set();
+      for (const d of snap.docs) {
+        const v = d.data() || {};
+        if (!v.q || !byId[v.q]) continue;
+        seen.add(v.q);
+        const mine = state[v.q];
+        if (!mine || (v.t || 0) >= (mine.t || 0)) state[v.q] = {s: v.s || '', star: !!v.star, t: v.t || 0};
+      }
+      if (first && !(snap.metadata && snap.metadata.fromCache)) {
+        first = false;
+        for (const id of Object.keys(state)) if (byId[id] && !seen.has(id)) push(id);
+      }
+      saveLocal();
+      $('saved').textContent = 'Your ticks are saved to your Claude account, so they follow you to other devices.';
+      render();
+    }, () => {});
+  } catch (e) { cloud = null; }
+}
+const st = id => (state[id] && state[id].s) || '';
+const starred = id => !!(state[id] && state[id].star);
+
+// ---------- filters ----------
+const F = {q: '', topic: '', level: '', diff: '', round: '', role: '', plat: '', status: ''};
+try { Object.assign(F, JSON.parse(localStorage.getItem(LSF) || '{}')); } catch (e) {}
+const fill = (id, label, map, used) => {
+  $(id).innerHTML = '<option value="">' + esc(label) + '</option>' +
+    Object.entries(map).filter(([k]) => !used || used.has(k)).map(([k, v]) => '<option value="' + esc(k) + '">' + esc(v) + '</option>').join('');
+};
+const usedSet = key => new Set(Q.flatMap(q => [].concat(q[key])));
+fill('f-topic', 'All topics', D.topics, usedSet('topic'));
+fill('f-level', 'Any level', D.levels);
+fill('f-diff', 'Any difficulty', D.difficulty);
+fill('f-round', 'Any round', D.rounds, usedSet('rounds'));
+fill('f-role', 'Any role', D.roles, usedSet('roles'));
+fill('f-plat', 'Any platform', D.platforms, usedSet('platforms'));
+const fields = {q: 'f-q', topic: 'f-topic', level: 'f-level', diff: 'f-diff', round: 'f-round', role: 'f-role', plat: 'f-plat', status: 'f-status'};
+for (const [k, id] of Object.entries(fields)) {
+  $(id).value = F[k] || '';
+  $(id).addEventListener(k === 'q' ? 'input' : 'change', () => { F[k] = $(id).value; try { localStorage.setItem(LSF, JSON.stringify(F)); } catch (e) {} render(); });
+}
+const words = s => s.toLowerCase().split(/\s+/).filter(Boolean);
+function matches(q) {
+  if (F.topic && q.topic !== F.topic) return false;
+  if (F.level && !q.level.includes(F.level)) return false;
+  if (F.diff && q.difficulty !== F.diff) return false;
+  if (F.round && !q.rounds.includes(F.round)) return false;
+  if (F.role && !q.roles.includes(F.role)) return false;
+  if (F.plat && !q.platforms.includes(F.plat)) return false;
+  if (F.status === 'new' && st(q.id)) return false;
+  if (F.status === 'revise' && st(q.id) !== 'revise') return false;
+  if (F.status === 'done' && st(q.id) !== 'done') return false;
+  if (F.status === 'star' && !starred(q.id)) return false;
+  if (F.q) {
+    const hay = (q.id + ' ' + q.title + ' ' + q.sub + ' ' + q.platforms.join(' ') + ' ' + q.body).toLowerCase();
+    if (!words(F.q).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+let shown = Q;
+
+// ---------- home ----------
+function render() {
+  const done = Q.filter(q => st(q.id) === 'done').length, rev = Q.filter(q => st(q.id) === 'revise').length;
+  $('stats').innerHTML =
+    '<span class="d"><b>' + done + '</b>done</span><span class="r"><b>' + rev + '</b>to revise</span><span><b>' + (Q.length - done - rev) + '</b>not started</span><span><b>' + Q.length + '</b>questions</span>';
+  $('map').innerHTML = Object.entries(D.topics).map(([k, label]) => {
+    const qs = Q.filter(q => q.topic === k), n = qs.length;
+    const d = qs.filter(q => st(q.id) === 'done').length, r = qs.filter(q => st(q.id) === 'revise').length;
+    const pd = n ? d / n * 100 : 0, pr = n ? r / n * 100 : 0;
+    return '<button class="tile' + (F.topic === k ? ' on' : '') + (n ? '' : ' empty') + '" data-topic="' + esc(k) + '"' + (n ? '' : ' disabled') + '>' +
+      '<span class="n">' + esc(label) + '<span>' + d + ' of ' + n + '</span></span>' +
+      '<span class="bar"><i style="width:' + pd + '%"></i><i style="width:' + pr + '%"></i></span></button>';
+  }).join('');
+  shown = Q.filter(matches);
+  $('count').textContent = shown.length === Q.length ? 'All ' + Q.length + ' questions' : shown.length + ' of ' + Q.length + ' questions';
+  $('list').innerHTML = shown.length ? shown.map(q => {
+    const s = st(q.id);
+    return '<li class="q" data-id="' + esc(q.id) + '">' +
+      '<button class="tick ' + s + '" data-act="tick" aria-label="' + (s === 'done' ? 'Done. Tap to mark not started' : 'Mark done') + '">' + (s === 'done' ? '✓' : s === 'revise' ? 'R' : '') + '</button>' +
+      '<div style="flex:1"><a class="t" href="#' + esc(q.id) + '">' + esc(q.title) + '</a>' +
+      '<div class="meta"><span class="pill">' + esc(D.topics[q.topic] || q.topic) + '</span><span class="pill ' + esc(q.difficulty) + '">' + esc(D.difficulty[q.difficulty] || q.difficulty) + '</span>' +
+      q.level.map(l => '<span class="pill">' + esc(l) + '</span>').join('') + '</div></div>' +
+      '<button class="star' + (starred(q.id) ? ' on' : '') + '" data-act="star" aria-label="' + (starred(q.id) ? 'Remove star' : 'Star') + '">★</button></li>';
+  }).join('') : '<li class="empty-note">No questions match these filters.</li>';
+  if (document.body.classList.contains('reading')) paintActs();
+}
+$('map').addEventListener('click', e => {
+  const b = e.target.closest('.tile'); if (!b) return;
+  F.topic = F.topic === b.dataset.topic ? '' : b.dataset.topic; $('f-topic').value = F.topic;
+  try { localStorage.setItem(LSF, JSON.stringify(F)); } catch (er) {}
+  render(); $('list').scrollIntoView({block: 'start'});
+});
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const id = b.closest('.q').dataset.id;
+  if (b.dataset.act === 'tick') setRec(id, {s: st(id) === 'done' ? '' : 'done'});
+  else setRec(id, {star: !starred(id)});
+});
+$('clear').addEventListener('click', () => {
+  for (const [k, id] of Object.entries(fields)) { F[k] = ''; $(id).value = ''; }
+  try { localStorage.setItem(LSF, JSON.stringify(F)); } catch (e) {}
+  render();
+});
+$('random').addEventListener('click', () => {
+  const pool = shown.filter(q => st(q.id) !== 'done');
+  const pick = (pool.length ? pool : shown)[Math.floor(Math.random() * (pool.length || shown.length))];
+  if (pick) location.hash = pick.id;
+});
+
+// ---------- reading view ----------
+let hide = false; try { hide = localStorage.getItem(LSH) === '1'; } catch (e) {}
+$('hide').checked = hide;
+$('hide').addEventListener('change', () => { hide = $('hide').checked; try { localStorage.setItem(LSH, hide ? '1' : '0'); } catch (e) {} });
+let cur = null, mermaidReady = false;
+function md(text) {
+  let html;
+  if (window.marked && typeof window.marked.parse === 'function') html = window.marked.parse(text, {gfm: true});
+  else html = '<pre style="white-space:pre-wrap">' + esc(text) + '</pre>';
+  if (window.DOMPurify) html = window.DOMPurify.sanitize(html, {FORBID_TAGS: ['form', 'input', 'button', 'textarea', 'select', 'style'], FORBID_ATTR: ['style']});
+  const box = document.createElement('div');
+  box.innerHTML = html;
+  box.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (/^https:\/\//.test(h)) { a.target = '_blank'; a.rel = 'noopener'; return; }
+    const m = h.match(/([^/#?]+\.md)(#.*)?$/);
+    if (m && byFile[m[1]]) a.setAttribute('href', '#' + byFile[m[1]]);
+    else a.removeAttribute('href');
+  });
+  box.querySelectorAll('pre > code.language-mermaid').forEach(c => {
+    const d = document.createElement('div'); d.className = 'mermaid'; d.textContent = c.textContent;
+    c.parentElement.replaceWith(d);
+  });
+  return box;
+}
+function runMermaid(root) {
+  const nodes = root.querySelectorAll('.mermaid');
+  if (!nodes.length || !window.mermaid) return;
+  try {
+    if (!mermaidReady) { window.mermaid.initialize({startOnLoad: false, theme: 'default', securityLevel: 'strict'}); mermaidReady = true; }
+    window.mermaid.run({nodes}).catch(() => {});
+  } catch (e) {}
+}
+function paintActs() {
+  if (!cur) return;
+  const s = st(cur.id);
+  $('a-done').className = 'btn d' + (s === 'done' ? ' on' : ''); $('a-done').textContent = s === 'done' ? 'Done ✓' : 'Mark done';
+  $('a-rev').className = 'btn r' + (s === 'revise' ? ' on' : ''); $('a-rev').textContent = s === 'revise' ? 'To revise' : 'Revise later';
+  $('a-star').textContent = starred(cur.id) ? 'Starred ★' : 'Star';
+}
+function open(id) {
+  const q = byId[id];
+  if (!q) { document.body.classList.remove('reading'); cur = null; return; }
+  cur = q;
+  const list = shown.some(x => x.id === id) ? shown : Q;
+  const i = list.findIndex(x => x.id === id);
+  $('pos').textContent = (i + 1) + ' of ' + list.length;
+  $('prev').disabled = i <= 0; $('next').disabled = i >= list.length - 1;
+  $('prev').dataset.to = i > 0 ? list[i - 1].id : ''; $('next').dataset.to = i < list.length - 1 ? list[i + 1].id : '';
+  $('v-title').textContent = q.title;
+  $('v-meta').innerHTML = '<span class="pill">' + esc(D.topics[q.topic] || q.topic) + '</span><span class="pill ' + esc(q.difficulty) + '">' + esc(D.difficulty[q.difficulty] || q.difficulty) + '</span>' +
+    q.level.map(l => '<span class="pill">' + esc(D.levels[l] || l) + '</span>').join('') + q.platforms.map(p => '<span class="pill">' + esc(D.platforms[p] || p) + '</span>').join('');
+  const cut = q.body.search(/^## 30-second answer/m);
+  const qPart = cut > 0 ? q.body.slice(0, cut) : q.body, aPart = cut > 0 ? q.body.slice(cut) : '';
+  $('v-q').replaceChildren(...md(qPart).childNodes);
+  const a = md(aPart);
+  $('v-a').replaceChildren(...a.childNodes);
+  const conceal = hide && aPart;
+  $('v-reveal').hidden = !conceal; $('v-a').hidden = !!conceal;
+  if (!conceal) runMermaid($('v-a'));
+  $('v-path').textContent = 'Source file: ' + q.path;
+  paintActs();
+  document.body.classList.add('reading');
+  window.scrollTo(0, 0);
+}
+$('show').addEventListener('click', () => { $('v-reveal').hidden = true; $('v-a').hidden = false; runMermaid($('v-a')); });
+$('back').addEventListener('click', () => { const id = cur && cur.id; history.replaceState(null, '', location.pathname + location.search); document.body.classList.remove('reading'); cur = null; render(); const el = id && document.querySelector('.q[data-id="' + id + '"]'); if (el) el.scrollIntoView({block: 'center'}); });
+$('prev').addEventListener('click', () => { if ($('prev').dataset.to) location.hash = $('prev').dataset.to; });
+$('next').addEventListener('click', () => { if ($('next').dataset.to) location.hash = $('next').dataset.to; });
+$('a-next').addEventListener('click', () => $('next').click());
+$('a-done').addEventListener('click', () => cur && setRec(cur.id, {s: st(cur.id) === 'done' ? '' : 'done'}));
+$('a-rev').addEventListener('click', () => cur && setRec(cur.id, {s: st(cur.id) === 'revise' ? '' : 'revise'}));
+$('a-star').addEventListener('click', () => cur && setRec(cur.id, {star: !starred(cur.id)}));
+addEventListener('keydown', e => {
+  if (!cur || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('dlg').open) return;
+  if (e.key === 'ArrowRight') $('next').click();
+  else if (e.key === 'ArrowLeft') $('prev').click();
+  else if (e.key === 'Escape') $('back').click();
+});
+const route = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && byId[id]) open(id); else { document.body.classList.remove('reading'); cur = null; } };
+addEventListener('hashchange', route);
+
+// ---------- copy and paste progress ----------
+$('exp').addEventListener('click', async () => {
+  const text = JSON.stringify({app: 'darunz-de-prep', v: 1, state});
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+  $('dlg-t').textContent = ok ? 'Progress copied' : 'Copy this text';
+  $('dlg-p').textContent = ok ? 'Paste it into this page on another device with Paste progress.' : 'Select all of it and copy it, then use Paste progress on the other device.';
+  $('dlg-x').value = text; $('dlg-x').readOnly = true; $('dlg-ok').hidden = true; $('dlg').showModal();
+});
+$('imp').addEventListener('click', () => {
+  $('dlg-t').textContent = 'Paste progress';
+  $('dlg-p').textContent = 'Paste the text you copied on another device. For each question, the newer tick wins.';
+  $('dlg-x').value = ''; $('dlg-x').readOnly = false; $('dlg-ok').hidden = false; $('dlg').showModal();
+});
+$('dlg').addEventListener('close', () => {
+  if ($('dlg').returnValue !== 'ok' || $('dlg-x').readOnly) return;
+  try {
+    const got = JSON.parse($('dlg-x').value).state || {};
+    for (const [id, v] of Object.entries(got)) {
+      if (!byId[id] || !v || typeof v !== 'object') continue;
+      const s = ['done', 'revise'].includes(v.s) ? v.s : '';
+      if (!state[id] || (Number(v.t) || 0) > (state[id].t || 0)) { state[id] = {s, star: !!v.star, t: Number(v.t) || Date.now()}; push(id); }
+    }
+    saveLocal(); render();
+  } catch (e) { $('saved').textContent = 'That text could not be read as progress. Nothing was changed.'; }
+});
+
+render(); route();
+connect();
+}
+</script>
+</body>
+</html>
